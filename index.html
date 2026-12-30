@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Berkah Mulya Abadi Logistik (BMAL)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif']
+          },
+          colors: {
+            bmal: {
+              dark: '#041A15',
+              navy: '#062820',
+              emerald: '#0B875B',
+              emeraldLight: '#10B981',
+              gold: '#D4A017',
+              goldLight: '#F59E0B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Potongan sudut miring persis seperti referensi */
+    .clip-topbar {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
+    }
+    .clip-section-top {
+      clip-path: polygon(0 0, 68% 0, 76% 42px, 100% 42px, 100% 100%, 0 100%);
+    }
+    .clip-card-tl {
+      clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%, 0 44px);
+    }
+    .clip-card-tr {
+      clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%);
+    }
+
+    /* Efek blur glassmorphism */
+    .glass-dark {
+      background: linear-gradient(145deg, rgba(6, 40, 32, 0.85), rgba(4, 26, 21, 0.92));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Titik peta berdenyut */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.85); }
+      50% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(255,255,255,0); }
+    }
+    .map-dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+      border-radius: 9999px;
+      animation: pulseDot 2.2s infinite;
+    }
+
+    /* Animasi scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-bmal-dark text-white antialiased overflow-x-hidden">
+  <!-- Header: Topbar Miring + Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-bmal-navy/85 backdrop-blur-md border-b border-white/10">
+    <!-- Bar Atas Miring (Sosmed) -->
+    <div class="flex justify-end">
+      <div class="clip-topbar bg-gradient-to-r from-bmal-emerald to-bmal-gold px-8 py-2 flex items-center gap-4 text-white text-sm">
+        <a href="#kontak" aria-label="Instagram" class="hover:opacity-80"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#kontak" aria-label="LinkedIn" class="hover:opacity-80"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#kontak" aria-label="TikTok" class="hover:opacity-80"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#kontak" aria-label="Facebook" class="hover:opacity-80"><i class="fa-brands fa-facebook-f"></i></a>
+      </div>
+    </div>
+
+    <!-- Bar Utama -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#beranda" class="flex items-center gap-2.5">
+        <div class="w-11 h-11 rounded-full bg-white text-bmal-dark border-2 border-bmal-gold flex items-center justify-center font-extrabold text-xs tracking-tight shadow">
+          BMAL
+        </div>
+        <div class="leading-tight">
+          <p class="font-display font-bold text-sm sm:text-base tracking-wide text-white">CV. BMAL</p>
+          <p class="text-[10px] text-amber-300 font-semibold uppercase tracking-wider">Berkah Mulya Abadi Logistik</p>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-white/90">
+        <a href="#tentang" class="hover:text-amber-300 transition">Tentang Kami</a>
+        <a href="#jangkauan" class="hover:text-amber-300 transition">Jangkauan</a>
+        <a href="#layanan" class="hover:text-amber-300 transition">Layanan</a>
+        <a href="#info" class="hover:text-amber-300 transition">Info & Tips</a>
+        <a href="#kontak" class="hover:text-amber-300 transition">Kontak</a>
+      </nav>
+
+      <!-- Tombol Hamburger Bulat (Persis Referensi) -->
+      <button id="menuBtn" aria-label="Buka Menu" class="w-11 h-11 rounded-full bg-gradient-to-br from-bmal-emerald to-bmal-gold text-white flex items-center justify-center shadow-lg md:hidden">
+        <i class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Dropdown Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden bg-bmal-dark/95 backdrop-blur-xl border-t border-white/10 px-6 py-4 space-y-3 text-sm font-semibold">
+      <a href="#beranda" class="block hover:text-amber-300">Beranda</a>
+      <a href="#tentang" class="block hover:text-amber-300">Tentang Kami</a>
+      <a href="#jangkauan" class="block hover:text-amber-300">Jangkauan</a>
+      <a href="#layanan" class="block hover:text-amber-300">Layanan</a>
+      <a href="#info" class="block hover:text-amber-300">Info & Tips</a>
+      <a href="#kontak" class="block text-amber-300">Kontak</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="relative min-h-[92vh] flex items-center justify-center text-center pt-28 pb-24 px-4 overflow-hidden">
+    <!-- Background Gambar Truk + Overlay -->
+    <div class="absolute inset-0 bg-cover bg-center scale-105" style="background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=80');"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-bmal-dark/80 via-bmal-navy/75 to-bmal-dark/90"></div>
+
+    <div class="relative max-w-3xl mx-auto reveal">
+      <h1 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-tight mb-4">
+        DELIVERING TRUST,<br>CONNECTING DISTANCES.
+      </h1>
+      <p class="text-sm sm:text-base text-emerald-50/90 max-w-xl mx-auto mb-8 leading-relaxed">
+        Temukan solusi logistik yang tepat untuk kebutuhan Anda! Cepat, aman, transparan, dan tepat waktu untuk seluruh Indonesia.
+      </p>
+      <a href="#kontak" class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-white/70 bg-white/10 hover:bg-bmal-emerald hover:border-bmal-emerald backdrop-blur-md text-xs sm:text-sm font-bold tracking-widest uppercase transition">
+        CONTACT US <i class="fa-solid fa-angles-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Section Pengenalan dengan Sudut Miring -->
+  <section id="tentang" class="relative -mt-12 pt-20 pb-20 px-4 bg-gradient-to-b from-bmal-emerald via-[#096E4B] to-bmal-navy clip-section-top">
+    <div class="max-w-4xl mx-auto text-center reveal">
+      <p class="italic font-display font-bold tracking-wider uppercase text-amber-200 text-lg sm:text-2xl mb-4">
+        CV BERKAH MULYA ABADI LOGISTIK
+      </p>
+      <p class="text-sm sm:text-base text-white/95 leading-relaxed max-w-2xl mx-auto mb-12">
+        Kami percaya, setiap kiriman bukan sekadar barang. Di dalamnya ada kepercayaan, ada janji, dan ada bisnis pelanggan yang harus tetap berjalan. Berawal dari satu armada dan satu komitmen sederhana, kini BMAL tumbuh menjadi mitra logistik yang dipercaya ratusan pelanggan di Sidoarjo, Surabaya, hingga seluruh Indonesia.
+      </p>
+
+      <!-- Kartu Gelap Glassmorphism Sudut Kiri Atas Miring -->
+      <div class="glass-dark clip-card-tl rounded-2xl p-8 sm:p-12 text-center shadow-2xl max-w-xl mx-auto">
+        <div class="w-40 h-40 rounded-full bg-bmal-emeraldLight/20 blur-3xl absolute -top-10 -left-10 pointer-events-none"></div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold leading-snug mb-6">
+          Driven by Logistics.<br>Powered by Trust.
+        </h2>
+        <a href="#layanan" class="inline-flex items-center gap-2 px-7 py-2.5 rounded-full border border-white/60 hover:bg-white hover:text-bmal-dark text-xs font-bold tracking-widest uppercase transition mb-10">
+          ABOUT US <i class="fa-solid fa-angles-right"></i>
+        </a>
+
+        <div class="space-y-8">
+          <div>
+            <p class="font-display text-4xl sm:text-5xl font-bold text-amber-300">7+</p>
+            <p class="font-semibold text-sm mt-1">Layanan Logistik Utama</p>
+            <p class="text-xs text-white/75 mt-1 max-w-xs mx-auto">
+              Reguler, Express, Cargo, Sewa Armada, PickUp, COD Marketplace & Pindahan Proyek.
+            </p>
+          </div>
+          <div>
+            <p class="font-display text-4xl sm:text-5xl font-bold text-emerald-300">100%</p>
+            <p class="font-semibold text-sm mt-1">Transparan & Amanah</p>
+            <p class="text-xs text-white/75 mt-1 max-w-xs mx-auto">
+              Harga jelas di awal, resi & tracking real-time tanpa biaya tersembunyi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Section Peta Jangkauan -->
+  <section id="jangkauan" class="py-20 px-4 bg-bmal-navy">
+    <div class="max-w-5xl mx-auto">
+      <!-- Peta Indonesia/Dunia Visual -->
+      <div class="relative max-w-2xl mx-auto h-52 sm:h-64 rounded-2xl overflow-hidden mb-10 flex items-center justify-center reveal">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg"
+             alt="Peta Jangkauan" class="w-full h-full object-contain opacity-25 invert" />
+        <!-- Titik-titik bersinar -->
+        <span class="map-dot" style="top: 48%; left: 68%;"></span>
+        <span class="map-dot" style="top: 56%; left: 73%; animation-delay: .4s;"></span>
+        <span class="map-dot" style="top: 54%; left: 78%; animation-delay: .8s;"></span>
+        <span class="map-dot" style="top: 60%; left: 82%; animation-delay: 1.2s;"></span>
+        <span class="map-dot" style="top: 45%; left: 76%; animation-delay: .6s;"></span>
+      </div>
+
+      <div class="max-w-xl mx-auto sm:mx-0 reveal">
+        <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight mb-6">
+          Jangkauan Pengiriman Kami:
+        </h2>
+        <div class="space-y-6 border-l-2 border-bmal-gold/60 pl-5">
+          <div>
+            <p class="font-display text-2xl font-bold text-amber-300">Dalam Kota</p>
+            <p class="font-semibold text-sm text-white">Sedati, Sidoarjo, Surabaya & Juanda</p>
+            <p class="text-xs text-white/75 mt-1">Gratis penjemputan (PickUp) untuk area Sedati, Sidoarjo Kota, dan Juanda.</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-bold text-emerald-300">Antar Kota & Pulau</p>
+            <p class="font-semibold text-sm text-white">Pulau Jawa hingga Seluruh Indonesia</p>
+            <p class="text-xs text-white/75 mt-1">Sumatera, Kalimantan, Sulawesi, Bali, Nusa Tenggara, hingga Papua melalui mitra ekspedisi terpercaya.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Trusted By + Services (Background Emerald ke Dark) -->
+  <section class="pt-12 pb-20 px-4 bg-gradient-to-b from-bmal-emerald via-[#075C3F] to-bmal-dark">
+    <!-- Kartu Putih Trusted By -->
+    <div class="max-w-4xl mx-auto bg-white text-bmal-dark rounded-xl p-6 sm:p-8 shadow-2xl mb-16 reveal">
+      <p class="text-center text-[11px] font-bold tracking-[0.2em] uppercase text-slate-600 mb-4">
+        <span class="text-bmal-emerald mr-1">>>></span> DIPERCAYA OLEH UMKM, TOKO ONLINE & PERUSAHAAN
+      </p>
+      <hr class="border-slate-200 mb-6" />
+      <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10 font-display font-bold text-slate-700 text-sm sm:text-base">
+        <span><i class="fa-solid fa-bag-shopping text-bmal-emerald mr-1.5"></i> Shopee</span>
+        <span><i class="fa-brands fa-tiktok text-bmal-dark mr-1.5"></i> TikTok Shop</span>
+        <span><i class="fa-solid fa-store text-bmal-gold mr-1.5"></i> Lazada</span>
+        <span><i class="fa-solid fa-building text-bmal-emerald mr-1.5"></i> Mitra UMKM & Korporat</span>
+      </div>
+    </div>
+
+    <!-- Layanan Kami -->
+    <div id="layanan" class="max-w-5xl mx-auto">
+      <div class="mb-10 reveal">
+        <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-amber-200 mb-2">
+          >>> OUR SERVICES
+        </p>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase leading-tight">
+          COMPREHENSIVE<br>LOGISTICS<br>SERVICES
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white text-slate-700 clip-card-tr rounded-xl p-7 shadow-xl hover:-translate-y-1 transition reveal">
+          <i class="fa-solid fa-cart-shopping text-3xl text-bmal-emerald mb-4"></i>
+          <h3 class="font-display font-bold text-xl text-bmal-dark mb-2">COD & Marketplace</h3>
+          <p class="text-sm leading-relaxed">Melayani seller Shopee, TikTok Shop, Lazada dengan sistem COD, laporan pengiriman, dan penanganan retur rapi.</p>
+        </div>
+
+        <div class="bg-white text-slate-700 clip-card-tr rounded-xl p-7 shadow-xl hover:-translate-y-1 transition reveal">
+          <i class="fa-solid fa-bolt text-3xl text-bmal-gold mb-4"></i>
+          <h3 class="font-display font-bold text-xl text-bmal-dark mb-2">Express / Kilat</h3>
+          <p class="text-sm leading-relaxed">Untuk kiriman yang harus sampai hari ini juga. Prioritas penjemputan dan pengiriman area Sidoarjo – Surabaya.</p>
+        </div>
+
+        <div class="bg-white text-slate-700 clip-card-tr rounded-xl p-7 shadow-xl hover:-translate-y-1 transition reveal">
+          <i class="fa-solid fa-truck-fast text-3xl text-bmal-emerald mb-4"></i>
+          <h3 class="font-display font-bold text-xl text-bmal-dark mb-2">Pengiriman Reguler</h3>
+          <p class="text-sm leading-relaxed">Layanan ekonomis untuk pengiriman harian dengan estimasi jelas. Cocok untuk toko online dan UMKM.</p>
+        </div>
+
+        <div class="bg-white text-slate-700 clip-card-tr rounded-xl p-7 shadow-xl hover:-translate-y-1 transition reveal">
+          <i class="fa-solid fa-warehouse text-3xl text-bmal-gold mb-4"></i>
+          <h3 class="font-display font-bold text-xl text-bmal-dark mb-2">Cargo & Barang Besar</h3>
+          <p class="text-sm leading-relaxed">Pengiriman pindahan, furniture, mesin, bahan bangunan, hingga partai besar dengan pick up, engkel, dan truk.</p>
+        </div>
+
+        <div class="bg-white text-slate-700 clip-card-tr rounded-xl p-7 shadow-xl hover:-translate-y-1 transition reveal">
+          <i class="fa-solid fa-truck-pickup text-3xl text-bmal-emerald mb-4"></i>
+          <h3 class="font-display font-bold text-xl text-bmal-dark mb-2">Sewa Armada & PickUp</h3>
+          <p class="text-sm leading-relaxed">Sewa mobil box, pick up, truk (harian/mingguan/bulanan) serta layanan jemput gratis area Sedati, Sidoarjo & Juanda.</p>
+        </div>
+
+        <div class="bg-white text-slate-700 clip-card-tr rounded-xl p-7 shadow-xl hover:-translate-y-1 transition reveal">
+          <i class="fa-solid fa-road text-3xl text-bmal-gold mb-4"></i>
+          <h3 class="font-display font-bold text-xl text-bmal-dark mb-2">Pindahan & Logistik Proyek</h3>
+          <p class="text-sm leading-relaxed">Melayani pindahan rumah, kantor, gudang, serta distribusi proyek dengan tim khusus dan pengemasan aman.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Latest News / Keunggulan & Armada -->
+  <section id="info" class="py-20 px-4 bg-bmal-dark">
+    <div class="max-w-5xl mx-auto">
+      <div class="mb-10 reveal">
+        <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-amber-300 mb-2">
+          >>> armada & informasi
+        </p>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase leading-tight">
+          INSIGHTS FROM<br>CV. BMAL
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+        <!-- Kartu 1 -->
+        <article class="bg-white text-slate-700 overflow-hidden shadow-xl reveal">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="Armada BMAL" class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <span class="text-xs font-semibold text-bmal-emerald">Armada</span>
+            <h3 class="font-display font-bold text-xl text-bmal-dark mt-1 mb-3 leading-snug">
+              Pilihan Armada Rutin Diservis & Terawat
+            </h3>
+            <p class="text-xs leading-relaxed text-slate-600 mb-4">
+              Motor Kurir, Pick Up / Gran Max, Mobil Box / Engkel, hingga Truk CDD / Fuso dikemudikan driver berpengalaman.
+            </p>
+            <p class="text-[11px] font-semibold text-slate-400">Siap Jalan Setiap Hari</p>
+          </div>
+        </article>
+
+        <!-- Kartu 2 -->
+        <article class="bg-white text-slate-700 overflow-hidden shadow-xl reveal">
+          <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=800&q=80" alt="Cara Order" class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <span class="text-xs font-semibold text-bmal-gold">Panduan</span>
+            <h3 class="font-display font-bold text-xl text-bmal-dark mt-1 mb-3 leading-snug">
+              5 Langkah Mudah Order Kiriman di BMAL
+            </h3>
+            <p class="text-xs leading-relaxed text-slate-600 mb-4">
+              Chat WA admin, kirim foto barang & alamat, terima estimasi harga, kurir menjemput barang, dan pantau resi real-time.
+            </p>
+            <p class="text-[11px] font-semibold text-slate-400">Fast Respon Pagi - Malam</p>
+          </div>
+        </article>
+
+        <!-- Kartu 3 -->
+        <article class="bg-white text-slate-700 overflow-hidden shadow-xl reveal">
+          <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=800&q=80" alt="Nilai Perusahaan" class="w-full h-48 object-cover" />
+          <div class="p-6">
+            <span class="text-xs font-semibold text-bmal-emerald">Komitmen</span>
+            <h3 class="font-display font-bold text-xl text-bmal-dark mt-1 mb-3 leading-snug">
+              Amanah, Cepat, Transparan & Bertanggung Jawab
+            </h3>
+            <p class="text-xs leading-relaxed text-slate-600 mb-4">
+              Tersedia asuransi kiriman serta packing kayu, bubble wrap, dan kardus khusus untuk menjaga barang tetap utuh.
+            </p>
+            <p class="text-[11px] font-semibold text-slate-400">Kirim Hari Ini, Tanpa Drama</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer id="kontak" class="bg-gradient-to-b from-bmal-navy to-[#020E0B] text-center pt-16 pb-10 px-4 border-t border-white/10">
+    <div class="max-w-xl mx-auto">
+      <!-- Logo Bulat Footer -->
+      <div class="w-20 h-20 rounded-full bg-white text-bmal-dark border-4 border-bmal-gold mx-auto flex flex-col items-center justify-center shadow-xl mb-5">
+        <span class="font-display font-extrabold text-lg leading-none">BMAL</span>
+        <span class="text-[8px] font-bold uppercase tracking-widest text-bmal-emerald">Logistik</span>
+      </div>
+
+      <h3 class="font-display font-bold text-lg text-white">CV Berkah Mulya Abadi Logistik (BMAL)</h3>
+      <p class="text-sm text-white/80 mt-2">
+        Melayani Sidoarjo, Surabaya, Pulau Jawa & Seluruh Indonesia
+      </p>
+      <p class="text-xs text-amber-300 mt-1">
+        berkahmulyaabadilogistik@gmail.com | www.berkahmulyaabadilogistik.com
+      </p>
+
+      <div class="mt-8 mb-6">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-white/60 mb-2">GIVE US A CALL:</p>
+        <a href="tel:+6285815751423" class="block font-display text-2xl font-bold text-white hover:text-amber-300 transition">
+          0858-1575-1423
+        </a>
+        <a href="tel:+6281217964323" class="block font-display text-xl font-semibold text-emerald-300 hover:text-amber-300 transition mt-1">
+          0812-1796-4323
+        </a>
+      </div>
+
+      <!-- Tombol Support WhatsApp (Persis Referensi) -->
+      <a href="https://wa.me/6285815751423?text=Halo%20Admin%20CV%20BMAL,%20saya%20butuh%20bantuan%20pengiriman." target="_blank"
+         class="inline-flex items-center gap-3 bg-[#22C55E] hover:bg-[#16A34A] text-white rounded-lg overflow-hidden shadow-xl transition max-w-xs w-full mx-auto mb-8">
+        <div class="w-16 h-14 bg-emerald-900 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-headset text-2xl text-white"></i>
+        </div>
+        <div class="text-left pr-4 py-2 flex-1">
+          <p class="text-[11px] font-semibold opacity-90 flex items-center justify-between">
+            BMAL Customer Support
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-300 inline-block"></span>
+          </p>
+          <p class="text-xs font-bold">Need Help? Chat us via WhatsApp</p>
+        </div>
+      </a>
+
+      <!-- Ikon Sosmed Bulat Putih -->
+      <div class="flex justify-center gap-3 mb-8">
+        <a href="#kontak" class="w-10 h-10 rounded-full bg-white text-bmal-dark hover:bg-amber-300 flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#kontak" class="w-10 h-10 rounded-full bg-white text-bmal-dark hover:bg-amber-300 flex items-center justify-center transition"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#kontak" class="w-10 h-10 rounded-full bg-white text-bmal-dark hover:bg-amber-300 flex items-center justify-center transition"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#kontak" class="w-10 h-10 rounded-full bg-white text-bmal-dark hover:bg-amber-300 flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#kontak" class="w-10 h-10 rounded-full bg-white text-bmal-dark hover:bg-amber-300 flex items-center justify-center transition"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+
+      <p class="text-xs text-white/60 border-t border-white/10 pt-6">
+        CV Berkah Mulya Abadi Logistik &copy; 2026 - All Rights Reserved
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Pill Button dengan Badge Notifikasi (Persis Referensi) -->
+  <a href="https://wa.me/6285815751423" target="_blank"
+     class="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-[#22C55E] hover:bg-[#16A34A] text-white font-semibold text-sm px-5 py-3 rounded-full shadow-2xl transition transform hover:scale-105">
+    <i class="fa-brands fa-whatsapp text-lg"></i>
+    <span>Reach us on WhatsApp</span>
+    <span class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-bmal-gold text-bmal-dark text-xs font-extrabold flex items-center justify-center shadow">
+      1
+    </span>
+  </a>
+
+  <!-- Script Animasi & Interaksi -->
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
